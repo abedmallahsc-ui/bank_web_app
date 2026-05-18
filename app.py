@@ -28,5 +28,4 @@ def withdraw():
     return redirect(url_for("home"))
 
 if __name__ == "__main__":
-    app.run(debug=True, ssl_context=("127.0.0.1+1.pem", "127.0.0.1+1-key.pem"))
-    
+    app.run()
