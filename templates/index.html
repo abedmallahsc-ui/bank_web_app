@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Welcome {{ username }}</h1>
+
+    <div class="card">
+        <h2>Balance</h2>
+        <p class="balance">{{ balance }} $</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Deposit</h3>
+            <form action="/deposit" method="POST">
+                <input type="number" name="amount" placeholder="Enter amount" required>
+                <button type="submit">Deposit</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Withdraw</h3>
+            <form action="/withdraw" method="POST">
+                <input type="number" name="amount" placeholder="Enter amount" required>
+                <button type="submit">Withdraw</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="card full">
+        <h3>Transactions</h3>
+        <ul>
+            {% for t in transactions %}
+                <li>{{ t }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
